@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Box, CircularProgress, Grid, Typography } from "@mui/material";
 import { localStorageConfig } from "@/config";
@@ -16,11 +16,7 @@ import {
   StyleGridRight,
 } from "@/app/Login/style-mui";
 
-/**
- * Nhận token từ front-end (query ?token=xxx), lưu vào localStorage và chuyển vào /Overview.
- * Dùng khi user đã đăng nhập ở front-end và bấm "Tổng quan" / "Vào Admin" từ Dashboard.
- */
-export default function AuthCallbackPage() {
+function AuthCallbackContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [status, setStatus] = useState<"loading" | "done" | "error">("loading");
@@ -131,5 +127,13 @@ export default function AuthCallbackPage() {
         </Grid>
       </StyleMain>
     </StyleBoxMain>
+  );
+}
+
+export default function AuthCallbackPage() {
+  return (
+    <Suspense fallback={<CircularProgress />}>
+      <AuthCallbackContent />
+    </Suspense>
   );
 }
